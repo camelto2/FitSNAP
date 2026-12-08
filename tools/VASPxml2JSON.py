@@ -98,7 +98,9 @@ for event, elem in tree:
         if stress_block:
             for entry in stress_block:
                 stress_component.append([float(x) for x in entry.text.split()])
-        totalEnergy = float(elem.find('energy/i[@name="e_0_energy"]').text)  ##NOTE! this value is incorrectly reported by VASP in version 5.4 (fixed in 6.1), see https://www.vasp.at/forum/viewtopic.php?t=17839
+        # totalEnergy = float(elem.find('energy/i[@name="e_0_energy"]').text)  ##NOTE! this value is incorrectly reported by VASP in version 5.4 (fixed in 6.1), see https://www.vasp.at/forum/viewtopic.php?t=17839
+        # pau changes > let us try to train on free energy instead...
+        totalEnergy = float(elem.find('energy/i[@name="e_fr_energy"]').text)
         ## ASE vasprun.xml io reader has a more complex workaround to get the correct energy - we can update to include if needed
         #print(totalEnergy)
         if len(elem.findall("scstep")) == NELM:
